@@ -15,6 +15,7 @@ var RELS = ({
 	CUST_PROPS: 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties',
 	SST: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings",
 	STY: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles",
+	TABLE: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/table",
 	THEME: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme",
 	CHART: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart",
 	CHARTEX: "http://schemas.microsoft.com/office/2014/relationships/chartEx",

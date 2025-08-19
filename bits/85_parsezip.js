@@ -42,7 +42,7 @@ function safe_parse_sheet(zip, path/*:string*/, relsPath/*:string*/, sheet, idx/
 		}
 		sheets[sheet] = _ws;
 
-		/* scan rels for comments and threaded comments */
+		/* scan rels for comments and threaded comments and tables */
 		var comments = [], tcomments = [];
 		if(sheetRels && sheetRels[sheet]) keys(sheetRels[sheet]).forEach(function(n) {
 			var dfile = "";
@@ -55,6 +55,11 @@ function safe_parse_sheet(zip, path/*:string*/, relsPath/*:string*/, sheet, idx/
 			if(sheetRels[sheet][n].Type == RELS.TCMNT) {
 				dfile = resolve_path(sheetRels[sheet][n].Target, path);
 				tcomments = tcomments.concat(parse_tcmnt_xml(getzipdata(zip, dfile, true), opts));
+			}
+			if (sheetRels[sheet][n].Type == RELS.TABLE) {
+				dfile = resolve_path(sheetRels[sheet][n].Target, path);
+				if(!_ws['!tables']) _ws['!tables'] = [];
+				_ws['!tables'].push(parse_table_xml(getzipdata(zip, dfile, true), opts));
 			}
 		});
 		if(tcomments && tcomments.length) sheet_insert_comments(_ws, tcomments, true, opts.people || []);
